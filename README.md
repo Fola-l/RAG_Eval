@@ -17,7 +17,7 @@ Local replication of the thesis pipeline's four retrieval configurations (C1 den
 | scripts/f1_equivalence_check.py | results/f1_equivalence_local.csv (F1 equivalence, 90% CI, margin, MDE) | - | Table V |
 | scripts/per_query_checks.py | results/per_query_checks_local.md (per-query verification checks) | - | Per-query analysis, determinism check, C2 vs C4 overlap |
 
-Table numbers in the Paper column refer to the journal article; the Thesis column refers to the MSc thesis (Final Draft PDF in this repo).
+Table numbers in the Paper column refer to the journal article; the Thesis column refers to the MSc thesis.
 
 ## How to reproduce
 
@@ -97,3 +97,7 @@ Hugging Face revisions:
 | sentence-transformers/all-MiniLM-L6-v2 | 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 |
 
 The passage collection is the first 100,000 rows of the BeIR/nq corpus in corpus order, not a random sample.
+
+## Licence
+
+The code is released under the MIT licence (see `LICENSE`). The licence does not cover third-party material, including the BEIR Natural Questions data and the Wikipedia passages stored in `results/`, which remain under their original terms.
