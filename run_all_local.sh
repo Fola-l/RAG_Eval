@@ -1,14 +1,15 @@
 #!/bin/bash
 set -e
-cd /Users/lad/Documents/rag_thesis_local
-PY=./rag_thesis_env/bin/python3
+cd "$(dirname "$0")"
+# Uses the active "python3" unless PYTHON is set
+PY="${PYTHON:-python3}"
 
 echo "=== [$(date)] Starting config1_dense_local ==="
-$PY config1_dense.py
+"$PY" config1_dense.py
 echo "=== [$(date)] Starting config2_dense_rerank_local ==="
-$PY config2_dense_rerank.py
+"$PY" config2_dense_rerank.py
 echo "=== [$(date)] Starting config3_hybrid_local ==="
-$PY config3_hybrid.py
+"$PY" config3_hybrid.py
 echo "=== [$(date)] Starting config4_hybrid_rerank_local ==="
-$PY config4_hybrid_rerank.py
+"$PY" config4_hybrid_rerank.py
 echo "=== [$(date)] ALL CONFIGS COMPLETE ==="

@@ -9,14 +9,11 @@ import json
 import pickle
 import random
 import numpy as np
-from dotenv import load_dotenv
-from groq import Groq
 import ollama
 from sentence_transformers import SentenceTransformer, CrossEncoder
 from rank_bm25 import BM25Okapi
 import faiss
 
-load_dotenv()
 random.seed(42)
 np.random.seed(42)
 
@@ -34,9 +31,6 @@ with open(DOCS_PATH, "r") as f:
 doc_ids   = data["ids"]
 doc_texts = data["texts"]
 print(f"Loaded {len(doc_texts)} documents")
-
-# ── GROQ CLIENT (always needed) ───────────────────────────────
-client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
 # ── CONDITIONAL LOADERS ───────────────────────────────────────
 faiss_index    = None
@@ -139,25 +133,6 @@ def rrf_fusion(dense_results, bm25_results, k=60):
             for doc_id, score in sorted_docs]
 
 # ── GENERATOR ─────────────────────────────────────────────────
-def generate_answer(query, contexts):
-    context_str = "\n\n".join([f"Context {i+1}: {c}"
-                               for i, c in enumerate(contexts)])
-    prompt = f"""Answer the question based only on the provided context.
-Be concise and factual. If the context does not contain the answer, say "I don't know".
-
-{context_str}
-
-Question: {query}
-Answer:"""
-
-    response = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=150,
-        temperature=0.0
-    )
-    return response.choices[0].message.content
-
 def generate_answer_local(query, contexts, model="llama3.2:3b"):
     context_str = "\n\n".join([f"Context {i+1}: {c}"
                                for i, c in enumerate(contexts)])
