@@ -98,6 +98,10 @@ Hugging Face revisions:
 
 The passage collection is the first 100,000 rows of the BeIR/nq corpus in corpus order, not a random sample.
 
+## Citing this code
+
+Version 1.0.0 is archived on Zenodo: [10.5281/zenodo.25059939](https://doi.org/10.5281/zenodo.25059939).
+
 ## Licence
 
 The code is released under the MIT licence (see `LICENSE`). The licence does not cover third-party material, including the BEIR Natural Questions data and the Wikipedia passages stored in `results/`, which remain under their original terms.
