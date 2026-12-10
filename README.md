@@ -102,7 +102,7 @@ The passage collection is the first 100,000 rows of the BeIR/nq corpus in corpus
 
 ## Citing this code
 
-Version 1.0.0 is archived on Zenodo: [10.5281/zenodo.25059939](https://doi.org/10.5281/zenodo.25059939).
+The code is archived on Zenodo. [10.5281/zenodo.25059938](https://doi.org/10.5281/zenodo.25059938) always points to the latest version.
 
 ## Licence
 

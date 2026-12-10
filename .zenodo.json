@@ -1,0 +1,36 @@
+{
+  "title": "Beyond Retrieval Metrics: Quantitative Evaluation of Retrieval Configuration Effects on Factual Accuracy in Retrieval-Augmented Generation Systems (Code and Results)",
+  "description": "<p>Code and results for the local Ollama run comparing four RAG retrieval configurations (dense, dense with re-ranking, hybrid fusion, hybrid fusion with re-ranking) on a subset of BEIR Natural Questions. See the README for how to reproduce.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "v1.0.1",
+  "creators": [
+    {
+      "name": "Ladepo, Folaranmi Olaosebikan",
+      "affiliation": "Pan-Atlantic University"
+    },
+    {
+      "name": "Oyebode, Kazeem",
+      "affiliation": "Pan-Atlantic University",
+      "orcid": "0000-0001-8339-6327"
+    },
+    {
+      "name": "Oni, Femi Emmanuel",
+      "affiliation": "University of KwaZulu-Natal",
+      "orcid": "0000-0001-9994-413X"
+    },
+    {
+      "name": "Amoo, Taiwo",
+      "affiliation": "Pan-Atlantic University"
+    },
+    {
+      "name": "Adubi, Stephen",
+      "affiliation": "Pan-Atlantic University",
+      "orcid": "0000-0003-1950-3727"
+    }
+  ],
+  "journal_title": "Beyond Retrieval Metrics: Quantitative Evaluation of Retrieval Configuration Effects on Factual Accuracy in Retrieval-Augmented Generation Systems",
+  "journal_volume": "17",
+  "journal_issue": "12"
+}

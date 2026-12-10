@@ -23,14 +23,14 @@ existing EM/F1/refusal results rather than drifting from them.
 
 Outputs:
   results/containment_per_query_local.csv   - query_id, config, is_refusal, containment (1580 rows)
-  results/containment_significance_local.csv - McNemar (Yates), BH-adjusted, 6 pairs
+  results/containment_significance_local.csv - exact McNemar, BH-adjusted, 6 pairs
 Prints per-config containment rates and the 6 pairwise test results.
 """
 
 import os, re, json, csv, math, string
 from collections import Counter
 import numpy as np
-from scipy.stats import chi2 as chi2_dist
+from scipy.stats import binomtest
 from statsmodels.stats.multitest import multipletests
 
 BASE_DIR    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -122,7 +122,7 @@ for c in CONFIGS:
     rate = sum(vals) / len(vals)
     print(f"{c:<25} {len(vals):>5} {rate:>18.4f}")
 
-# ---- McNemar (Yates-corrected), BH-adjusted across the 6 pairs ----
+# ---- Exact McNemar, BH-adjusted across the 6 pairs ----
 cont_by_config = {c: {} for c in CONFIGS}
 for row in rows:
     cont_by_config[row['config']][row['query_id']] = row['containment']
@@ -135,8 +135,8 @@ def run_mcnemar(xa, xb):
     mean_a, mean_b = float(np.mean(xa)), float(np.mean(xb))
     if bc + cc == 0:
         return mean_a, mean_b, mean_a - mean_b, n, 1.0
-    chi2_stat = (abs(bc - cc) - 1) ** 2 / (bc + cc)
-    p = float(chi2_dist.sf(chi2_stat, df=1))
+    # Two-sided exact test: binomial on the discordant pairs
+    p = float(binomtest(bc, bc + cc, 0.5).pvalue)
     return mean_a, mean_b, mean_a - mean_b, n, p
 
 sig_rows = []
