@@ -77,6 +77,8 @@ Needs Python 3.13.5, [Ollama](https://ollama.com), and an internet connection fo
 
 ## Models and data versions
 
+Ollama version 0.32.14.
+
 Ollama models (ID as shown by `ollama list`):
 
 | Tag | Role | ID |
